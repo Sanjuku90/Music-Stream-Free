@@ -206,6 +206,46 @@ async function seedDatabase() {
         audioUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
         duration: 135
       },
+      {
+        title: "Free Flow",
+        artist: "Reveille",
+        album: "Soundstripe",
+        coverUrl: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://www.soundstripe.com/hubfs/Free%20Flow.mp3",
+        duration: 180
+      },
+      {
+        title: "Humblebrag",
+        artist: "Neon Beach",
+        album: "Soundstripe",
+        coverUrl: "https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://www.soundstripe.com/hubfs/Humblebrag.mp3",
+        duration: 210
+      },
+      {
+        title: "Scenery",
+        artist: "Reveille",
+        album: "Soundstripe",
+        coverUrl: "https://images.unsplash.com/photo-1459749411177-042180ce673c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://www.soundstripe.com/hubfs/Scenery.mp3",
+        duration: 240
+      },
+      {
+        title: "Spring Unfolds",
+        artist: "Moments",
+        album: "Soundstripe",
+        coverUrl: "https://images.unsplash.com/photo-1493225255756-d9584f8606e9?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://www.soundstripe.com/hubfs/Spring%20Unfolds.mp3",
+        duration: 195
+      },
+      {
+        title: "Just Look Up",
+        artist: "LNDÖ",
+        album: "Soundstripe",
+        coverUrl: "https://images.unsplash.com/photo-1514525253440-b393452e8d26?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://www.soundstripe.com/hubfs/Just%20Look%20Up.mp3",
+        duration: 225
+      },
     ];
 
     for (const song of seedSongs) {
