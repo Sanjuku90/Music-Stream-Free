@@ -32,7 +32,7 @@ export async function registerRoutes(
 
   // === PLAYLISTS ===
   app.get(api.playlists.list.path, isAuthenticated, async (req, res) => {
-    const userId = (req.user as any).claims.sub;
+    const userId = (req.user as any).claims.sub as string;
     const playlists = await storage.getPlaylists(userId);
     res.json(playlists);
   });
@@ -44,15 +44,13 @@ export async function registerRoutes(
       return res.status(404).json({ message: "Playlist not found" });
     }
     
-    // Check if private? For now public read, private write
-    
     const songs = await storage.getPlaylistSongs(id);
     res.json({ ...playlist, songs });
   });
 
   app.post(api.playlists.create.path, isAuthenticated, async (req, res) => {
     try {
-      const userId = (req.user as any).claims.sub;
+      const userId = (req.user as any).claims.sub as string;
       const input = api.playlists.create.input.parse(req.body);
       const playlist = await storage.createPlaylist(userId, input);
       res.status(201).json(playlist);
@@ -66,7 +64,7 @@ export async function registerRoutes(
 
   app.delete(api.playlists.delete.path, isAuthenticated, async (req, res) => {
     const id = parseInt(req.params.id);
-    const userId = (req.user as any).claims.sub;
+    const userId = (req.user as any).claims.sub as string;
     
     const playlist = await storage.getPlaylist(id);
     if (!playlist) {
@@ -83,7 +81,7 @@ export async function registerRoutes(
 
   app.post(api.playlists.addSong.path, isAuthenticated, async (req, res) => {
     const id = parseInt(req.params.id);
-    const userId = (req.user as any).claims.sub;
+    const userId = (req.user as any).claims.sub as string;
     const { songId } = req.body;
 
     const playlist = await storage.getPlaylist(id);
@@ -102,7 +100,7 @@ export async function registerRoutes(
   app.delete(api.playlists.removeSong.path, isAuthenticated, async (req, res) => {
     const id = parseInt(req.params.id);
     const songId = parseInt(req.params.songId);
-    const userId = (req.user as any).claims.sub;
+    const userId = (req.user as any).claims.sub as string;
 
     const playlist = await storage.getPlaylist(id);
     if (!playlist) {
