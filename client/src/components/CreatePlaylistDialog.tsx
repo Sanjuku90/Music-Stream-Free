@@ -42,9 +42,9 @@ export function CreatePlaylistDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-white/5">
+        <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-white/5 mb-2">
           <Plus className="mr-2 h-4 w-4" />
-          Create Playlist
+          <span className="truncate">Create Playlist</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px] bg-card border-white/10">

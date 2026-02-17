@@ -15,7 +15,6 @@ export function Player() {
     if (audioRef.current) {
       if (isPlaying) {
         audioRef.current.play().catch(() => {
-          // Auto-play prevention or error handling
           pause();
         });
       } else {
@@ -58,8 +57,7 @@ export function Player() {
   if (!currentSong) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 h-24 bg-background/80 backdrop-blur-xl border-t border-white/5 px-4 z-50 flex flex-col justify-center">
-      {/* Hidden Audio Element */}
+    <div className="fixed bottom-0 left-0 right-0 h-28 md:h-24 bg-background/95 backdrop-blur-xl border-t border-white/5 px-2 md:px-4 z-[100] flex flex-col justify-center">
       <audio
         ref={audioRef}
         src={currentSong.audioUrl}
@@ -67,55 +65,55 @@ export function Player() {
         onEnded={handleEnded}
       />
 
-      <div className="flex items-center justify-between w-full max-w-screen-2xl mx-auto h-full">
+      {/* Progress Bar for Mobile (Top of Player) */}
+      <div className="absolute top-0 left-0 right-0 md:hidden">
+        <Slider
+          value={[progress]}
+          max={duration || 100}
+          step={0.1}
+          onValueChange={handleSeek}
+          className="w-full h-1"
+        />
+      </div>
+
+      <div className="flex items-center justify-between w-full max-w-screen-2xl mx-auto h-full gap-2">
         {/* Left: Song Info */}
-        <div className="flex items-center w-[30%] min-w-[180px]">
-          <div className="w-14 h-14 rounded-md overflow-hidden bg-secondary mr-4 shadow-lg group relative">
+        <div className="flex items-center w-auto md:w-[30%] min-w-0 max-w-[50%] md:max-w-none">
+          <div className="w-12 h-12 md:w-14 md:h-14 rounded-md overflow-hidden bg-secondary mr-2 md:mr-4 shadow-lg shrink-0">
             {currentSong.coverUrl && (
               <img src={currentSong.coverUrl} alt={currentSong.title} className="w-full h-full object-cover" />
             )}
-            <div className="absolute inset-0 bg-black/20 hidden group-hover:flex items-center justify-center">
-              <Maximize2 className="w-5 h-5 text-white opacity-80" />
-            </div>
           </div>
           <div className="flex flex-col overflow-hidden">
-            <span className="font-semibold text-sm truncate hover:underline cursor-pointer">{currentSong.title}</span>
-            <span className="text-xs text-muted-foreground truncate hover:text-foreground cursor-pointer transition-colors">{currentSong.artist}</span>
+            <span className="font-semibold text-xs md:text-sm truncate">{currentSong.title}</span>
+            <span className="text-[10px] md:text-xs text-muted-foreground truncate">{currentSong.artist}</span>
           </div>
         </div>
 
-        {/* Center: Controls & Progress */}
-        <div className="flex flex-col items-center max-w-[40%] w-full">
-          <div className="flex items-center gap-6 mb-2">
-            <button className="text-muted-foreground hover:text-primary transition-colors">
+        {/* Center: Controls */}
+        <div className="flex flex-col items-center flex-1 md:max-w-[40%]">
+          <div className="flex items-center gap-4 md:gap-6">
+            <button className="hidden md:block text-muted-foreground hover:text-primary transition-colors">
               <Shuffle className="w-4 h-4" />
             </button>
-            <button 
-              onClick={playPrev}
-              className="text-foreground hover:text-primary transition-colors"
-            >
+            <button onClick={playPrev} className="text-foreground hover:text-primary transition-colors">
               <SkipBack className="w-5 h-5" />
             </button>
             <button 
               onClick={() => isPlaying ? pause() : resume()}
-              className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform"
+              className="w-10 h-10 md:w-8 md:h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 transition-transform shrink-0"
             >
-              {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
+              {isPlaying ? <Pause className="w-5 h-5 md:w-4 md:h-4 fill-current" /> : <Play className="w-5 h-5 md:w-4 md:h-4 fill-current ml-0.5" />}
             </button>
-            <button 
-              onClick={playNext}
-              className="text-foreground hover:text-primary transition-colors"
-            >
+            <button onClick={playNext} className="text-foreground hover:text-primary transition-colors">
               <SkipForward className="w-5 h-5" />
             </button>
-            <button className="text-muted-foreground hover:text-primary transition-colors">
+            <button className="hidden md:block text-muted-foreground hover:text-primary transition-colors">
               <Repeat className="w-4 h-4" />
             </button>
           </div>
           
-          <div className="w-full flex items-center gap-2 text-xs text-muted-foreground font-medium"
-               onMouseEnter={() => setIsHovering(true)}
-               onMouseLeave={() => setIsHovering(false)}>
+          <div className="hidden md:flex w-full items-center gap-2 text-xs text-muted-foreground font-medium mt-2">
             <span className="w-10 text-right">{formatTime(progress)}</span>
             <Slider
               value={[progress]}
@@ -128,8 +126,8 @@ export function Player() {
           </div>
         </div>
 
-        {/* Right: Volume */}
-        <div className="flex items-center justify-end w-[30%] min-w-[180px] gap-2">
+        {/* Right: Volume (Desktop Only) */}
+        <div className="hidden md:flex items-center justify-end w-[30%] min-w-[150px] gap-2">
           <button onClick={() => setVolume(volume === 0 ? 1 : 0)} className="text-muted-foreground hover:text-foreground transition-colors">
             {volume === 0 ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
           </button>
