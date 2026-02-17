@@ -168,6 +168,46 @@ async function seedDatabase() {
         audioUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast%20-%20Elevator.mp3",
         duration: 187
       },
+      {
+        title: "Scheming Weasel",
+        artist: "Kevin MacLeod",
+        album: "Oddities",
+        coverUrl: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Scheming%20Weasel%20Faster.mp3",
+        duration: 90
+      },
+      {
+        title: "The Lift",
+        artist: "Kevin MacLeod",
+        album: "Incompetech",
+        coverUrl: "https://images.unsplash.com/photo-1493225255756-d9584f8606e9?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Lift.mp3",
+        duration: 258
+      },
+      {
+        title: "Carefree",
+        artist: "Kevin MacLeod",
+        album: "Incompetech",
+        coverUrl: "https://images.unsplash.com/photo-1459749411177-042180ce673c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+        duration: 182
+      },
+      {
+        title: "Acid Jazz",
+        artist: "Kevin MacLeod",
+        album: "Jazz",
+        coverUrl: "https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Acid%20Jazz.mp3",
+        duration: 360
+      },
+      {
+        title: "Sneaky Snitch",
+        artist: "Kevin MacLeod",
+        album: "Oddities",
+        coverUrl: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3",
+        audioUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+        duration: 135
+      },
     ];
 
     for (const song of seedSongs) {
